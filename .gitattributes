@@ -1,0 +1,8 @@
+# Normalize line endings: LF in the repository and in the working tree,
+# so Prettier, the shell scripts and CI behave the same on Windows.
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.woff2 binary
