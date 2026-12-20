@@ -6,7 +6,7 @@
 ## Kontext
 
 Die ursprüngliche Präferenz nannte „PostgreSQL“ und „Supabase“ getrennt. Supabase
-*ist* gehostetes PostgreSQL. Die eigentliche Frage ist daher, welche Supabase-Dienste
+_ist_ gehostetes PostgreSQL. Die eigentliche Frage ist daher, welche Supabase-Dienste
 wir nutzen und wie der Code auf die Datenbank zugreift.
 
 ## Entscheidung

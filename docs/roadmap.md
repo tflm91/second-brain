@@ -1,6 +1,6 @@
 # Roadmap – Arbeitspakete
 
-Stand: 2026-12-14
+Stand: 2026-12-20
 
 Jedes Arbeitspaket wird auf einem eigenen Branch `wp/NN-…` umgesetzt und per Pull Request
 gemergt (siehe [ADR-0012](adr/0012-git-workflow.md)). Ein Paket ist **fertig**, wenn alle
@@ -10,24 +10,26 @@ Status: ⬜ offen · 🟨 in Arbeit · ✅ erledigt
 
 ## MVP
 
-| # | Paket | Branch | Status |
-|---|---|---|---|
-| 0 | Anforderungen und Entscheidungen festhalten | `wp/00-anforderungen-adr` | ✅ |
-| 1 | Projekt-Setup und CI | `wp/01-projekt-setup` | ⬜ |
-| 2 | Lokales Supabase, Notes-Schema, RLS | `wp/02-supabase-schema` | ⬜ |
-| 3 | Authentifizierung | `wp/03-auth` | ⬜ |
-| 4 | Notes-Datenschicht | `wp/04-notes-service` | ⬜ |
-| 5 | Notes-UI | `wp/05-notes-ui` | ⬜ |
-| 6 | Sicheres Markdown-Rendering | `wp/06-markdown` | ⬜ |
-| 7 | Tags | `wp/07-tags` | ⬜ |
-| 8 | Volltextsuche | `wp/08-suche` | ⬜ |
-| 9 | Autosave und Konflikterkennung | `wp/09-autosave` | ⬜ |
-| 10 | Papierkorb, Archiv, Anpinnen | `wp/10-papierkorb-archiv` | ⬜ |
-| 11 | Command Palette und Tastenkürzel | `wp/11-command-palette` | ⬜ |
-| 12 | Export | `wp/12-export` | ⬜ |
-| 13 | Deployment | `wp/13-deployment` | ⬜ |
+| #   | Paket                                       | Branch                    | Status |
+| --- | ------------------------------------------- | ------------------------- | ------ |
+| 0   | Anforderungen und Entscheidungen festhalten | `wp/00-anforderungen-adr` | ✅     |
+| 1   | Projekt-Setup und CI                        | `wp/01-projekt-setup`     | ✅     |
+| 2   | Lokales Supabase, Notes-Schema, RLS         | `wp/02-supabase-schema`   | ⬜     |
+| 3   | Authentifizierung                           | `wp/03-auth`              | ⬜     |
+| 4   | Notes-Datenschicht                          | `wp/04-notes-service`     | ⬜     |
+| 5   | Notes-UI                                    | `wp/05-notes-ui`          | ⬜     |
+| 6   | Sicheres Markdown-Rendering                 | `wp/06-markdown`          | ⬜     |
+| 7   | Tags                                        | `wp/07-tags`              | ⬜     |
+| 8   | Volltextsuche                               | `wp/08-suche`             | ⬜     |
+| 9   | Autosave und Konflikterkennung              | `wp/09-autosave`          | ⬜     |
+| 10  | Papierkorb, Archiv, Anpinnen                | `wp/10-papierkorb-archiv` | ⬜     |
+| 11  | Command Palette und Tastenkürzel            | `wp/11-command-palette`   | ⬜     |
+| 12  | Export                                      | `wp/12-export`            | ⬜     |
+| 13  | Deployment                                  | `wp/13-deployment`        | ⬜     |
 
-Pakete 1–5 ergeben den ersten nutzbaren Kern. Ab Paket 6 ist die Reihenfolge weitgehend frei;
+**Reihenfolge der Umsetzung:** 1–6, dann 13 (Deployment), dann 7–12
+(siehe [ADR-0013](adr/0013-versionen-und-reihenfolge.md)). Die Nummern bleiben unverändert.
+Pakete 1–5 ergeben den ersten nutzbaren Kern; mit 6 und 13 ist die App sicher online.
 Paket 10 setzt die Spalten aus Paket 2 und die Services aus Paket 4 voraus.
 
 ---
@@ -43,6 +45,7 @@ Paket 10 setzt die Spalten aus Paket 2 und die Services aus Paket 4 voraus.
   ESLint + Prettier, Vitest (inkl. Beispieltest), Playwright (Smoke-Test der Startseite),
   `src/lib/env.ts` mit Zod, `.env.example`, `.gitignore`, npm-Skripte
   (`lint`, `typecheck`, `test`, `test:e2e`), GitHub-Repository mit Actions-Workflow, Branch-Schutz für `main`.
+- **Ergebnis**: umgesetzt wie beschrieben; Versionsentscheidungen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md).
 - **Abnahme**: `npm run lint`, `typecheck`, `test` und `test:e2e` laufen lokal und in CI grün.
 - **Anforderungen**: NF-MAINT-1, NF-MAINT-3, NF-SEC-5
 
@@ -135,12 +138,12 @@ Paket 10 setzt die Spalten aus Paket 2 und die Services aus Paket 4 voraus.
 
 ## Nach dem MVP
 
-| Paket | Inhalt |
-|---|---|
+| Paket                    | Inhalt                                                           |
+| ------------------------ | ---------------------------------------------------------------- |
 | Wiki-Links und Backlinks | `[[Notiz]]`, Tabelle `note_links`, Backlink-Anzeige (eigene ADR) |
-| CodeMirror-Editor | komfortables Markdown-Editing |
-| Passwort-Reset | E-Mail-Versand über eigenen SMTP-Anbieter |
-| Anhänge | Supabase Storage mit RLS |
-| Import | Markdown-Dateien importieren |
-| Dark Mode | Theme-Umschaltung |
-| Semantische Suche | `pgvector` + Embeddings (eigene ADR) |
+| CodeMirror-Editor        | komfortables Markdown-Editing                                    |
+| Passwort-Reset           | E-Mail-Versand über eigenen SMTP-Anbieter                        |
+| Anhänge                  | Supabase Storage mit RLS                                         |
+| Import                   | Markdown-Dateien importieren                                     |
+| Dark Mode                | Theme-Umschaltung                                                |
+| Semantische Suche        | `pgvector` + Embeddings (eigene ADR)                             |

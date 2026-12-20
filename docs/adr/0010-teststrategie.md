@@ -2,6 +2,7 @@
 
 - Status: Akzeptiert
 - Datum: 2026-12-14
+- Ergänzt durch: [ADR-0013](0013-versionen-und-reihenfolge.md)
 
 ## Kontext
 
@@ -11,12 +12,12 @@ nicht mit Mocks prüfen. Docker Desktop ist lokal verfügbar.
 
 ## Entscheidung
 
-| Ebene | Werkzeug | Gegenstand |
-|---|---|---|
-| Unit | Vitest | Zod-Schemas, Tag-Normalisierung, Markdown-Rendering inkl. **XSS-Payloads**, Query-Aufbereitung, Export-Formatierung |
-| Komponenten | Vitest + Testing Library (jsdom) | nur Komponenten mit eigener Logik (`TagInput`, `NoteEditor`) |
-| Integration | Vitest gegen **lokales Supabase** (Docker) | Service-Module, **RLS mit zwei Nutzern**, Constraints, Trigger, Suchfunktion |
-| E2E | Playwright gegen den Production-Build | kritische Nutzerflüsse (Login, Notiz-CRUD, Tags, Suche, Papierkorb, Export) |
+| Ebene       | Werkzeug                                   | Gegenstand                                                                                                          |
+| ----------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Unit        | Vitest                                     | Zod-Schemas, Tag-Normalisierung, Markdown-Rendering inkl. **XSS-Payloads**, Query-Aufbereitung, Export-Formatierung |
+| Komponenten | Vitest + Testing Library (jsdom)           | nur Komponenten mit eigener Logik (`TagInput`, `NoteEditor`)                                                        |
+| Integration | Vitest gegen **lokales Supabase** (Docker) | Service-Module, **RLS mit zwei Nutzern**, Constraints, Trigger, Suchfunktion                                        |
+| E2E         | Playwright gegen den Production-Build      | kritische Nutzerflüsse (Login, Notiz-CRUD, Tags, Suche, Papierkorb, Export)                                         |
 
 Regeln:
 
