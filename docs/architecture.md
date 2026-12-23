@@ -1,6 +1,6 @@
 # Architektur – Second Brain
 
-Stand: 2026-12-14 · Status: abgestimmt (Arbeitspaket 0)
+Stand: 2026-12-20 · Status: abgestimmt (Arbeitspaket 0), ergänzt in Arbeitspaket 1
 
 Dieses Dokument beschreibt den Zielzustand. Die Begründungen stehen in den
 [ADRs](adr/README.md), die Anforderungen in [requirements.md](requirements.md).
@@ -48,31 +48,31 @@ docs/ ........................... Anforderungen, Architektur, ADRs, Roadmap
 
 ## 2. Routen
 
-| Route | Zweck |
-|---|---|
-| `/login` | Anmeldung mit E-Mail und Passwort |
-| `/notes` | Notizliste; Filter per Query-Parameter (`?tag=`, `?view=archived`) |
-| `/notes/new` | Neue Notiz anlegen und zum Editor weiterleiten |
-| `/notes/[id]` | Notiz anzeigen und bearbeiten |
-| `/search?q=` | Suchergebnisse mit Snippets |
-| `/trash` | Papierkorb |
-| `/settings` | Export und Konto |
-| `/api/export` | Route Handler für den ZIP-Download (einzige HTTP-API) |
+| Route         | Zweck                                                              |
+| ------------- | ------------------------------------------------------------------ |
+| `/login`      | Anmeldung mit E-Mail und Passwort                                  |
+| `/notes`      | Notizliste; Filter per Query-Parameter (`?tag=`, `?view=archived`) |
+| `/notes/new`  | Neue Notiz anlegen und zum Editor weiterleiten                     |
+| `/notes/[id]` | Notiz anzeigen und bearbeiten                                      |
+| `/search?q=`  | Suchergebnisse mit Snippets                                        |
+| `/trash`      | Papierkorb                                                         |
+| `/settings`   | Export und Konto                                                   |
+| `/api/export` | Route Handler für den ZIP-Download (einzige HTTP-API)              |
 
 ## 3. Komponenten und Verantwortlichkeiten
 
-| Komponente | Verantwortung |
-|---|---|
-| `AppShell` | Layout mit Sidebar (Navigation, Tags), Header und Command Palette |
-| `NoteList`, `NoteListItem` | Liste mit Titel, Auszug, Tags und Änderungsdatum |
-| `NoteEditor` | Titel- und Markdown-Eingabe, Vorschau-Umschaltung, Autosave-Status, Konflikthinweis |
-| `MarkdownView` | Sicheres Rendering (ohne Raw-HTML, mit Sanitizing) und Syntax-Highlighting |
-| `TagInput` | Tag-Zuweisung mit Autovervollständigung; legt fehlende Tags an |
-| `SearchBox`, `CommandPalette` | Suche und Schnellaktionen (Cmd/Ctrl+K) |
-| `features/notes/service` | CRUD, Pin, Archiv, Soft-Delete, Versionsprüfung |
-| `features/tags/service` | Normalisierung, Eindeutigkeit, Zuordnung |
-| `features/search/service` | Query-Aufbereitung, Aufruf von `search_notes()` |
-| `features/export/service` | Erzeugung des Markdown-ZIP mit Frontmatter |
+| Komponente                    | Verantwortung                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------------- |
+| `AppShell`                    | Layout mit Sidebar (Navigation, Tags), Header und Command Palette                   |
+| `NoteList`, `NoteListItem`    | Liste mit Titel, Auszug, Tags und Änderungsdatum                                    |
+| `NoteEditor`                  | Titel- und Markdown-Eingabe, Vorschau-Umschaltung, Autosave-Status, Konflikthinweis |
+| `MarkdownView`                | Sicheres Rendering (ohne Raw-HTML, mit Sanitizing) und Syntax-Highlighting          |
+| `TagInput`                    | Tag-Zuweisung mit Autovervollständigung; legt fehlende Tags an                      |
+| `SearchBox`, `CommandPalette` | Suche und Schnellaktionen (Cmd/Ctrl+K)                                              |
+| `features/notes/service`      | CRUD, Pin, Archiv, Soft-Delete, Versionsprüfung                                     |
+| `features/tags/service`       | Normalisierung, Eindeutigkeit, Zuordnung                                            |
+| `features/search/service`     | Query-Aufbereitung, Aufruf von `search_notes()`                                     |
+| `features/export/service`     | Erzeugung des Markdown-ZIP mit Frontmatter                                          |
 
 ## 4. Datenmodell
 
@@ -138,40 +138,55 @@ Später: `note_links (source_note_id, target_note_id, user_id)` für Backlinks u
 
 ## 6. Sicherheit
 
-| Maßnahme | Umsetzung |
-|---|---|
-| Zugriffstrennung | RLS in Postgres; Integrationstests mit zwei Nutzern |
-| Authentifizierung | `@supabase/ssr`; serverseitig immer `getUser()`, nie `getSession()` als Vertrauensbasis |
+| Maßnahme                                 | Umsetzung                                                                                    |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Zugriffstrennung                         | RLS in Postgres; Integrationstests mit zwei Nutzern                                          |
+| Authentifizierung                        | `@supabase/ssr`; serverseitig immer `getUser()`, nie `getSession()` als Vertrauensbasis      |
 | Kein privilegierter Schlüssel in der App | Nur der Anon-Key wird verwendet; der Service-Role-Key ist ausschließlich für Seeds und Tests |
-| XSS | `react-markdown` ohne `rehype-raw`, `rehype-sanitize`, Content Security Policy |
-| Eingaben | Zod in jeder Server Action |
-| CSRF | Origin-Prüfung der Server Actions (Next.js) |
-| Registrierung | In Supabase deaktiviert (`enable_signup = false`) |
-| Passwörter | Mindestlänge 12; Leaked-Password-Schutz, sofern im Supabase-Tarif verfügbar |
-| Security-Header | CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'` |
-| Geheimnisse | `.env.local` (git-ignoriert), Vercel-Umgebungsvariablen; `env.ts` validiert beim Start |
+| XSS                                      | `react-markdown` ohne `rehype-raw`, `rehype-sanitize`, Content Security Policy               |
+| Eingaben                                 | Zod in jeder Server Action                                                                   |
+| CSRF                                     | Origin-Prüfung der Server Actions (Next.js)                                                  |
+| Registrierung                            | In Supabase deaktiviert (`enable_signup = false`)                                            |
+| Passwörter                               | Mindestlänge 12; Leaked-Password-Schutz, sofern im Supabase-Tarif verfügbar                  |
+| Security-Header                          | CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`                   |
+| Geheimnisse                              | `.env.local` (git-ignoriert), Vercel-Umgebungsvariablen; `env.ts` validiert beim Start       |
 
 ## 7. Umgebungen
 
-| Umgebung | App | Datenbank |
-|---|---|---|
-| Lokal | `next dev` | Supabase CLI in Docker (`supabase start`) |
-| CI | Production-Build | Supabase CLI in Docker auf dem GitHub-Runner |
-| Preview | Vercel Preview Deployments | Supabase-Cloud-Projekt „staging“ |
-| Produktion | Vercel Production (`main`) | Supabase-Cloud-Projekt „production“ |
+| Umgebung   | App                        | Datenbank                                    |
+| ---------- | -------------------------- | -------------------------------------------- |
+| Lokal      | `next dev`                 | Supabase CLI in Docker (`supabase start`)    |
+| CI         | Production-Build           | Supabase CLI in Docker auf dem GitHub-Runner |
+| Preview    | Vercel Preview Deployments | Supabase-Cloud-Projekt „staging“             |
+| Produktion | Vercel Production (`main`) | Supabase-Cloud-Projekt „production“          |
 
 Migrationen werden lokal und in CI getestet und anschließend per `supabase db push`
 auf Staging und danach auf Produktion angewendet.
 
 ## 8. Technische Risiken
 
-| Risiko | Gegenmaßnahme |
-|---|---|
-| Fehlkonfigurierte RLS führt zu einem Datenleck | Deny by default; RLS-Integrationstests für jede Tabelle |
-| XSS über Markdown | Kein Raw-HTML, Sanitizing, CSP, XSS-Unit-Tests |
-| Veraltete Anzeigen durch Next.js-Caching | Explizites `revalidatePath`; E2E prüft die Sichtbarkeit nach dem Speichern |
-| Konkurrierende Änderungen | Spalte `version`, Konflikthinweis |
-| Suchqualität bei gemischten Sprachen | `'simple'`-Konfiguration plus Trigram; mit echten Notizen evaluieren |
-| Supabase Free Tier pausiert inaktive Projekte | Regelmäßige Nutzung bzw. Keep-alive; Export als Backup |
-| Vendor-Lock-in | Standard-SQL-Migrationen; die Service-Schicht kapselt `supabase-js` |
-| Docker unter Windows (WSL2) instabil oder langsam | Früh in Arbeitspaket 2 verifizieren; CI als Referenz |
+| Risiko                                            | Gegenmaßnahme                                                              |
+| ------------------------------------------------- | -------------------------------------------------------------------------- |
+| Fehlkonfigurierte RLS führt zu einem Datenleck    | Deny by default; RLS-Integrationstests für jede Tabelle                    |
+| XSS über Markdown                                 | Kein Raw-HTML, Sanitizing, CSP, XSS-Unit-Tests                             |
+| Veraltete Anzeigen durch Next.js-Caching          | Explizites `revalidatePath`; E2E prüft die Sichtbarkeit nach dem Speichern |
+| Konkurrierende Änderungen                         | Spalte `version`, Konflikthinweis                                          |
+| Suchqualität bei gemischten Sprachen              | `'simple'`-Konfiguration plus Trigram; mit echten Notizen evaluieren       |
+| Supabase Free Tier pausiert inaktive Projekte     | Regelmäßige Nutzung bzw. Keep-alive; Export als Backup                     |
+| Vendor-Lock-in                                    | Standard-SQL-Migrationen; die Service-Schicht kapselt `supabase-js`        |
+| Docker unter Windows (WSL2) instabil oder langsam | Früh in Arbeitspaket 2 verifizieren; CI als Referenz                       |
+
+## 9. Werkzeuge und Qualitätssicherung
+
+Versionen und Begründungen: [ADR-0013](adr/0013-versionen-und-reihenfolge.md).
+
+| Prüfung                    | Befehl                 | Werkzeug                                                              |
+| -------------------------- | ---------------------- | --------------------------------------------------------------------- |
+| Formatierung               | `npm run format:check` | Prettier (inkl. Sortierung der Tailwind-Klassen)                      |
+| Statische Analyse          | `npm run lint`         | ESLint mit `eslint-config-next`, ohne Warnungen                       |
+| Typen                      | `npm run typecheck`    | TypeScript `strict` + `noUncheckedIndexedAccess`, Next.js-Routentypen |
+| Unit- und Komponententests | `npm test`             | Vitest (Projekte `unit` und `component`)                              |
+| E2E-Tests                  | `npm run test:e2e`     | Playwright gegen den Production-Build, Desktop und Mobil              |
+
+Die CI (`.github/workflows/ci.yml`) führt alle Prüfungen bei jedem Pull Request und jedem Push
+auf `main` aus, aufgeteilt in die Jobs **Checks** und **E2E**.

@@ -2,6 +2,7 @@
 
 - Status: Akzeptiert
 - Datum: 2026-12-14
+- Ergänzt durch: [ADR-0013](0013-versionen-und-reihenfolge.md)
 
 ## Kontext
 
