@@ -17,6 +17,8 @@ Zod · Vitest · Playwright · Vercel
 - [Architektur](docs/architecture.md)
 - [Architekturentscheidungen (ADRs)](docs/adr/README.md)
 - [Roadmap und Arbeitspakete](docs/roadmap.md)
+- [Implementierungsplan](docs/implementation-plan.md)
+- [Hinweise für Claude Code](CLAUDE.md)
 
 ## Entwicklung
 
