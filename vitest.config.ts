@@ -4,7 +4,7 @@ import { defineConfig } from "vitest/config";
 // Test projects (see docs/adr/0010-teststrategie.md):
 // - unit:      pure logic in Node, files named *.test.ts
 // - component: React components in jsdom, files named *.test.tsx
-// An "integration" project against local Supabase follows in WP2.
+// - integration: real queries against the local Supabase (needs Docker)
 export default defineConfig({
   plugins: [react()],
   resolve: { tsconfigPaths: true },
@@ -17,7 +17,7 @@ export default defineConfig({
         test: {
           name: "unit",
           environment: "node",
-          include: ["src/**/*.test.ts"],
+          include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
         },
       },
       {
@@ -27,6 +27,18 @@ export default defineConfig({
           environment: "jsdom",
           include: ["src/**/*.test.tsx"],
           setupFiles: ["./vitest.setup.ts"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "integration",
+          environment: "node",
+          include: ["tests/integration/**/*.test.ts"],
+          globalSetup: ["./tests/integration/global-setup.ts"],
+          // Real network and database round trips, slower on CI runners.
+          testTimeout: 20_000,
+          hookTimeout: 30_000,
         },
       },
     ],

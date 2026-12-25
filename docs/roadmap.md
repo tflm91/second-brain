@@ -1,6 +1,6 @@
 # Roadmap – Arbeitspakete
 
-Stand: 2026-12-20
+Stand: 2026-12-25
 
 Jedes Arbeitspaket wird auf einem eigenen Branch `wp/NN-…` umgesetzt und per Pull Request
 gemergt (siehe [ADR-0012](adr/0012-git-workflow.md)). Ein Paket ist **fertig**, wenn alle
@@ -14,7 +14,7 @@ Status: ⬜ offen · 🟨 in Arbeit · ✅ erledigt
 | --- | ------------------------------------------- | ------------------------- | ------ |
 | 0   | Anforderungen und Entscheidungen festhalten | `wp/00-anforderungen-adr` | ✅     |
 | 1   | Projekt-Setup und CI                        | `wp/01-projekt-setup`     | ✅     |
-| 2   | Lokales Supabase, Notes-Schema, RLS         | `wp/02-supabase-schema`   | ⬜     |
+| 2   | Lokales Supabase, Notes-Schema, RLS         | `wp/02-supabase-schema`   | ✅     |
 | 3   | Authentifizierung                           | `wp/03-auth`              | ⬜     |
 | 4   | Notes-Datenschicht                          | `wp/04-notes-service`     | ⬜     |
 | 5   | Notes-UI                                    | `wp/05-notes-ui`          | ⬜     |
@@ -51,11 +51,13 @@ Paket 10 setzt die Spalten aus Paket 2 und die Services aus Paket 4 voraus.
 
 ### WP 2: Lokales Supabase, Notes-Schema, RLS
 
-- **Inhalt**: `supabase init`, `config.toml` (`enable_signup = false`, Passwort-Mindestlänge),
-  Migration für `notes` inkl. Trigger (`updated_at`), Constraints, Indizes und RLS-Policies, `seed.sql` mit zwei Testnutzern,
+- **Inhalt**: `supabase init`, `config.jsonc` (`enable_signup = false`, Passwort-Mindestlänge),
+  Migration für `notes` inkl. Trigger (`updated_at`), Constraints, Indizes und RLS-Policies, `scripts/seed.ts` mit zwei Testnutzern,
   Typgenerierung nach `src/lib/database.types.ts`, Supabase in CI, Prüfung auf veraltete Typen.
 - **Abnahme**: Integrationstests: Nutzer A kann Notizen von B weder lesen noch ändern noch löschen;
   ein `insert` mit fremder `user_id` scheitert; `updated_at` wird gesetzt.
+- **Ergebnis**: umgesetzt; Rechte auf Spaltenebene und Umgang mit dem Secret Key in
+  [ADR-0014](adr/0014-datenbankrechte-und-lokale-schluessel.md).
 - **Anforderungen**: NF-SEC-1, NF-SEC-2, NF-MAINT-2
 
 ### WP 3: Authentifizierung
