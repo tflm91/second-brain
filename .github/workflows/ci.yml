@@ -37,6 +37,33 @@ jobs:
       - name: Unit and component tests
         run: npm test
 
+  integration:
+    name: Integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Applies all migrations to an empty database.
+      - name: Start local Supabase
+        run: npm run db:start -- --exclude studio
+      - name: Database types match the migrations
+        run: |
+          npm run db:types
+          git diff --exit-code -- src/lib/database.types.ts
+      - name: Database lint
+        run: npx supabase db lint --schema public --fail-on warning
+      - name: Integration tests
+        run: npm run test:integration
+      - name: Seed script
+        run: npm run db:seed
+
   e2e:
     name: E2E
     runs-on: ubuntu-latest
