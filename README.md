@@ -3,7 +3,7 @@
 Persönliche Knowledge-Management-Anwendung zum Speichern, Organisieren und Durchsuchen
 von Wissen, Ideen und technischen Notizen.
 
-> Status: Projektgrundlage steht (Arbeitspaket 1). Fachliche Funktionen folgen ab Arbeitspaket 2,
+> Status: Projektgrundlage und Datenbankschema stehen (Arbeitspakete 1 und 2). Die Oberfläche folgt,
 > siehe [Roadmap](docs/roadmap.md).
 
 ## Tech-Stack
@@ -25,30 +25,37 @@ Zod · Vitest · Playwright · Vercel
 ### Voraussetzungen
 
 - Node.js 24 LTS (mind. 24.15) oder neuer, siehe `.nvmrc`
-- Docker Desktop (ab Arbeitspaket 2 für das lokale Supabase)
+- Docker Desktop (für das lokale Supabase)
 
 ### Einrichten
 
 ```bash
 npm ci
 npx playwright install chromium
-cp .env.example .env.local   # Werte werden ab Arbeitspaket 2/3 benötigt
+npm run db:start             # lokales Supabase; der erste Start lädt mehrere Docker-Images
+npm run db:seed              # zwei Testnutzer mit Beispielnotizen
+cp .env.example .env.local   # Werte zeigt `npx supabase status`; die App nutzt sie ab Arbeitspaket 3
 ```
 
 ### Befehle
 
-| Befehl                 | Zweck                                                   |
-| ---------------------- | ------------------------------------------------------- |
-| `npm run dev`          | Entwicklungsserver auf http://localhost:3000            |
-| `npm run build`        | Production-Build                                        |
-| `npm run start`        | Production-Build starten                                |
-| `npm run format`       | Code mit Prettier formatieren                           |
-| `npm run format:check` | Formatierung prüfen                                     |
-| `npm run lint`         | ESLint (Warnungen gelten als Fehler)                    |
-| `npm run typecheck`    | TypeScript-Prüfung inkl. Next.js-Routentypen            |
-| `npm test`             | Unit- und Komponententests (Vitest)                     |
-| `npm run test:e2e`     | E2E-Tests (Playwright) gegen den Production-Build       |
-| `npm run check`        | Formatierung, Lint, Typen und Vitest in einem Durchlauf |
+| Befehl                         | Zweck                                                          |
+| ------------------------------ | -------------------------------------------------------------- |
+| `npm run dev`                  | Entwicklungsserver auf http://localhost:3000                   |
+| `npm run build`                | Production-Build                                               |
+| `npm run start`                | Production-Build starten                                       |
+| `npm run format`               | Code mit Prettier formatieren                                  |
+| `npm run format:check`         | Formatierung prüfen                                            |
+| `npm run lint`                 | ESLint (Warnungen gelten als Fehler)                           |
+| `npm run typecheck`            | TypeScript-Prüfung inkl. Next.js-Routentypen                   |
+| `npm test`                     | Unit- und Komponententests (Vitest)                            |
+| `npm run test:integration`     | Datenbanktests gegen das lokale Supabase                       |
+| `npm run db:start` / `db:stop` | Lokales Supabase starten / stoppen (Daten bleiben erhalten)    |
+| `npm run db:reset`             | Lokale Datenbank leeren und alle Migrationen neu anwenden      |
+| `npm run db:seed`              | Testnutzer und Beispielnotizen anlegen                         |
+| `npm run db:types`             | `src/lib/database.types.ts` aus der lokalen Datenbank erzeugen |
+| `npm run test:e2e`             | E2E-Tests (Playwright) gegen den Production-Build              |
+| `npm run check`                | Formatierung, Lint, Typen und Vitest in einem Durchlauf        |
 
 ### Arbeitsweise
 

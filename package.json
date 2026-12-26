@@ -14,9 +14,15 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run --project unit --project component",
+    "test:watch": "vitest --project unit --project component",
+    "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:seed": "node scripts/seed.ts",
+    "db:types": "supabase gen types --schema public > src/lib/database.types.ts && prettier --write src/lib/database.types.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
@@ -31,6 +37,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
+    "@supabase/supabase-js": "2.121.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
@@ -46,6 +53,7 @@
     "prettier": "3.10.3",
     "prettier-plugin-tailwindcss": "0.8.1",
     "shadcn": "4.24.1",
+    "supabase": "3.8.0",
     "tailwindcss": "4.3.3",
     "tw-animate-css": "1.5.0",
     "typescript": "6.0.3",

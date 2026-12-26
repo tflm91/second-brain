@@ -1,6 +1,6 @@
 # Implementierungsplan: Second Brain (MVP)
 
-Stand: 2026-12-23 · Status: freigegeben
+Stand: 2026-12-25 · Status: freigegeben
 
 Die [Roadmap](roadmap.md) sagt, **was** jedes Arbeitspaket liefert und wie weit es ist. Dieser Plan
 legt fest, **wie** es umgesetzt wird. Wo er von [architecture.md](architecture.md) oder älteren ADRs
@@ -11,7 +11,7 @@ und gemergt ist.
 
 ## Änderungen gegenüber den bisherigen Dokumenten
 
-Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). Die Punkte 3 bis 5 werden in WP3 als **ADR-0014** (Session und Schlüssel) festgehalten; bis dahin nennen `architecture.md` und ältere ADRs noch den alten Stand.
+Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). Die Punkte 3 bis 5 werden in WP3 als **ADR-0015** (Session und Schlüssel) festgehalten; bis dahin nennen `architecture.md` und ältere ADRs noch den alten Stand.
 
 1. **Deployment vorziehen:** Reihenfolge 1–6, dann 13, dann 7–12. Die App ist so früh im Alltag nutzbar, und Deployment-Probleme zeigen sich früh. WP6 bleibt davor, damit nichts ohne XSS-Schutz und CSP online geht.
 2. **Versionen festlegen:** TypeScript **6.0.x** (`typescript-eslint` unterstützt 7 noch nicht) und ESLint **10** (Version 9 ist nicht mehr unterstützt; Details in ADR-0013).
@@ -40,9 +40,9 @@ Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). 
 - `.github/workflows/ci.yml`: nur Leserechte, `npm ci`, dann alle Prüfungen.
 - **Abnahme:** alle Skripte lokal und in CI grün. Danach aktivierst du den Branch-Schutz mit dem CI-Job als Pflichtprüfung.
 
-### WP2: Lokales Supabase, Schema, RLS
+### WP2: Lokales Supabase, Schema, RLS (umgesetzt)
 
-- Supabase CLI als Dev-Abhängigkeit, `supabase/config.toml` mit `auth.enable_signup = false` und Mindestlänge 12. Den Schlüssel für die Mindestlänge prüfe ich in der erzeugten Datei, in der Doku war er nicht zu finden.
+- Supabase CLI als Dev-Abhängigkeit, `supabase/config.jsonc` (Standardformat ab CLI 3, statt `config.toml`) mit `auth.enable_signup = false` und `auth.minimum_password_length = 12`. Nicht benötigte Dienste (Realtime, Storage, Edge Functions, Analytics, Mail) sind aus.
 - Migration `notes` nach `architecture.md`, ergänzt um:
   - generierte Spalte `excerpt` (erste 200 Zeichen), damit die Liste keine vollständigen Inhalte lädt
   - `unique (id, user_id)` als Ziel für zusammengesetzte Fremdschlüssel in WP7
@@ -82,7 +82,7 @@ Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). 
 
 - Supabase-Projekte `staging` und `production` in Frankfurt, Vercel-Funktionen in `fra1`, Umgebungsvariablen je Umgebung.
 - `.github/workflows/migrate.yml`: manuell gestartet, erst Staging, dann Produktion mit Freigabe. Seeds laufen nie in der Cloud.
-- Kontrolle, dass die Registrierung auch in beiden Cloud-Projekten aus ist. Das ist eine eigene Einstellung und kommt nicht automatisch aus `config.toml`.
+- Kontrolle, dass die Registrierung auch in beiden Cloud-Projekten aus ist. Das ist eine eigene Einstellung und kommt nicht automatisch aus `config.jsonc`.
 - **Abnahme:** Smoke-Test gegen Staging; Login in Produktion; Registrierung scheitert.
 - **Hinweis:** Bis WP12 gibt es keinen Export. Bis dahin sichern wir Produktion vor jeder Migration mit `supabase db dump`, außerhalb des Repositorys.
 
