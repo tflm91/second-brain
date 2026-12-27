@@ -3,7 +3,7 @@
 Persönliche Knowledge-Management-Anwendung zum Speichern, Organisieren und Durchsuchen
 von Wissen, Ideen und technischen Notizen.
 
-> Status: Projektgrundlage und Datenbankschema stehen (Arbeitspakete 1 und 2). Die Oberfläche folgt,
+> Status: Projektgrundlage, Datenbankschema und Anmeldung stehen (Arbeitspakete 1 bis 3). Die Notizen folgen,
 > siehe [Roadmap](docs/roadmap.md).
 
 ## Tech-Stack
@@ -34,7 +34,7 @@ npm ci
 npx playwright install chromium
 npm run db:start             # lokales Supabase; der erste Start lädt mehrere Docker-Images
 npm run db:seed              # zwei Testnutzer mit Beispielnotizen
-cp .env.example .env.local   # Werte zeigt `npx supabase status`; die App nutzt sie ab Arbeitspaket 3
+cp .env.example .env.local   # Werte zeigt `npx supabase status`
 ```
 
 ### Befehle

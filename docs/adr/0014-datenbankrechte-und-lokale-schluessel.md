@@ -1,6 +1,6 @@
 # 0014: Datenbankrechte auf Spaltenebene und lokaler Umgang mit dem Secret Key
 
-- Status: Vorgeschlagen
+- Status: Akzeptiert
 - Datum: 2026-12-25
 - Ergänzt: [ADR-0003](0003-supabase-als-backend.md), [ADR-0004](0004-single-user-mit-mehrbenutzer-datenmodell.md)
 

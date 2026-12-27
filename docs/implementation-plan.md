@@ -1,6 +1,6 @@
 # Implementierungsplan: Second Brain (MVP)
 
-Stand: 2026-12-25 · Status: freigegeben
+Stand: 2026-12-27 · Status: freigegeben
 
 Die [Roadmap](roadmap.md) sagt, **was** jedes Arbeitspaket liefert und wie weit es ist. Dieser Plan
 legt fest, **wie** es umgesetzt wird. Wo er von [architecture.md](architecture.md) oder älteren ADRs
@@ -11,7 +11,7 @@ und gemergt ist.
 
 ## Änderungen gegenüber den bisherigen Dokumenten
 
-Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). Die Punkte 3 bis 5 werden in WP3 als **ADR-0015** (Session und Schlüssel) festgehalten; bis dahin nennen `architecture.md` und ältere ADRs noch den alten Stand.
+Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). Die Punkte 3 bis 5 stehen in [ADR-0015](adr/0015-session-und-schluessel.md).
 
 1. **Deployment vorziehen:** Reihenfolge 1–6, dann 13, dann 7–12. Die App ist so früh im Alltag nutzbar, und Deployment-Probleme zeigen sich früh. WP6 bleibt davor, damit nichts ohne XSS-Schutz und CSP online geht.
 2. **Versionen festlegen:** TypeScript **6.0.x** (`typescript-eslint` unterstützt 7 noch nicht) und ESLint **10** (Version 9 ist nicht mehr unterstützt; Details in ADR-0013).
@@ -52,7 +52,7 @@ Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). 
 - `src/lib/database.types.ts` generieren; CI bricht bei Abweichung ab.
 - **Abnahme:** RLS-Tests mit zwei Nutzern und ohne Anmeldung, für Lesen, Anlegen, Ändern und Löschen.
 
-### WP3: Authentifizierung
+### WP3: Authentifizierung (umgesetzt)
 
 - `src/lib/supabase/{server,proxy}.ts`, `src/proxy.ts` (Session-Refresh, Weiterleitung), `src/lib/auth.ts` (`requireUser`).
 - Der Proxy ist nur Komfort: Jede Seite und jede Action prüft die Anmeldung selbst.
@@ -82,6 +82,7 @@ Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). 
 
 - Supabase-Projekte `staging` und `production` in Frankfurt, Vercel-Funktionen in `fra1`, Umgebungsvariablen je Umgebung.
 - `.github/workflows/migrate.yml`: manuell gestartet, erst Staging, dann Produktion mit Freigabe. Seeds laufen nie in der Cloud.
+- Kontrolle, dass beide Cloud-Projekte asymmetrische Signaturschlüssel verwenden (ADR-0015).
 - Kontrolle, dass die Registrierung auch in beiden Cloud-Projekten aus ist. Das ist eine eigene Einstellung und kommt nicht automatisch aus `config.jsonc`.
 - **Abnahme:** Smoke-Test gegen Staging; Login in Produktion; Registrierung scheitert.
 - **Hinweis:** Bis WP12 gibt es keinen Export. Bis dahin sichern wir Produktion vor jeder Migration mit `supabase db dump`, außerhalb des Repositorys.

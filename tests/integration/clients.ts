@@ -6,7 +6,12 @@ import { inject } from "vitest";
 import type { Database } from "@/lib/database.types";
 
 export type Client = SupabaseClient<Database>;
-export type TestUser = { id: string; client: Client };
+export type TestUser = {
+  id: string;
+  email: string;
+  password: string;
+  client: Client;
+};
 
 function connect(key: string): Client {
   return createClient<Database>(inject("supabase").url, key, {
@@ -37,5 +42,5 @@ export async function createTestUser(admin: Client): Promise<TestUser> {
   const { error } = await client.auth.signInWithPassword({ email, password });
   if (error) throw error;
 
-  return { id: created.data.user.id, client };
+  return { id: created.data.user.id, email, password, client };
 }

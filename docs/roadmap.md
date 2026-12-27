@@ -1,6 +1,6 @@
 # Roadmap – Arbeitspakete
 
-Stand: 2026-12-25
+Stand: 2026-12-27
 
 Jedes Arbeitspaket wird auf einem eigenen Branch `wp/NN-…` umgesetzt und per Pull Request
 gemergt (siehe [ADR-0012](adr/0012-git-workflow.md)). Ein Paket ist **fertig**, wenn alle
@@ -15,7 +15,7 @@ Status: ⬜ offen · 🟨 in Arbeit · ✅ erledigt
 | 0   | Anforderungen und Entscheidungen festhalten | `wp/00-anforderungen-adr` | ✅     |
 | 1   | Projekt-Setup und CI                        | `wp/01-projekt-setup`     | ✅     |
 | 2   | Lokales Supabase, Notes-Schema, RLS         | `wp/02-supabase-schema`   | ✅     |
-| 3   | Authentifizierung                           | `wp/03-auth`              | ⬜     |
+| 3   | Authentifizierung                           | `wp/03-auth`              | ✅     |
 | 4   | Notes-Datenschicht                          | `wp/04-notes-service`     | ⬜     |
 | 5   | Notes-UI                                    | `wp/05-notes-ui`          | ⬜     |
 | 6   | Sicheres Markdown-Rendering                 | `wp/06-markdown`          | ⬜     |
@@ -62,10 +62,12 @@ Paket 10 setzt die Spalten aus Paket 2 und die Services aus Paket 4 voraus.
 
 ### WP 3: Authentifizierung
 
-- **Inhalt**: Supabase-Clients (`server`, `browser`, `proxy`), `proxy.ts`, Prüfung auf `HttpOnly`-Cookies ohne Browser-Client, Login-Seite mit Formular,
+- **Inhalt**: Supabase-Clients (`server`, `proxy`), `proxy.ts`, Prüfung auf `HttpOnly`-Cookies ohne Browser-Client, Login-Seite mit Formular,
   Logout, geschütztes Layout `(app)`, Fehlerzustände (falsches Passwort).
 - **Abnahme**: E2E: unangemeldeter Zugriff auf `/notes` leitet nach `/login` um; Login und Logout funktionieren;
   ein falsches Passwort zeigt einen Fehler.
+- **Ergebnis**: umgesetzt; Session-Cookies sind `HttpOnly`, es gibt keinen Browser-Client
+  ([ADR-0015](adr/0015-session-und-schluessel.md)). `/` leitet auf `/notes` weiter, dort steht bis WP5 ein Platzhalter.
 - **Anforderungen**: F-AUTH-1 bis F-AUTH-4
 
 ### WP 4: Notes-Datenschicht
