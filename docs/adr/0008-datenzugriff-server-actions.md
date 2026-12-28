@@ -2,6 +2,7 @@
 
 - Status: Akzeptiert
 - Datum: 2026-12-14
+- Ergänzt durch: [ADR-0015](0015-session-und-schluessel.md)
 
 ## Kontext
 

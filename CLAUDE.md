@@ -14,8 +14,8 @@ mehrbenutzerfähigem Datenmodell. Das Repository ist **öffentlich**.
 Weitere Quellen: `docs/requirements.md` (Anforderungen mit IDs), `docs/architecture.md`
 (Zielzustand, Datenmodell), `docs/adr/` (Begründungen).
 
-**Bei Widersprüchen gilt der Implementierungsplan.** `architecture.md` und ältere ADRs nennen bis WP3
-noch `getUser()`, den Anon-Key, einen Browser-Client und `/notes/new`. Das ist überholt.
+**Bei Widersprüchen gilt der Implementierungsplan.** Ältere ADRs nennen noch `getUser()`, den Anon-Key
+und einen Browser-Client. Das ist durch ADR-0015 überholt.
 
 ## Zusammenarbeit
 
@@ -41,7 +41,7 @@ npm run db:reset                        # Datenbank leeren, alle Migrationen neu
 npm run db:seed                         # zwei Testnutzer mit Beispielnotizen
 npm run db:types                        # DB-Typen nach jeder Migration neu erzeugen
 npm run test:integration                # Datenbank- und RLS-Tests, braucht db:start
-npm run test:e2e                        # baut die App und testet sie auf Port 3100
+npm run test:e2e                        # baut und testet auf Port 3100, braucht db:start
 npx vitest run src/lib/env.test.ts      # einzelne Testdatei
 npx playwright test --project=desktop   # nur Desktop
 npm run format                          # Formatierung korrigieren
@@ -64,7 +64,9 @@ Vor jedem Push müssen `npm run check`, `npm run test:integration` und `npm run 
 ## Sicherheit
 
 - Jede Tabelle: RLS aktiv, explizite Rechte (Schreiben pro Spalte, ADR-0014) und RLS-Tests mit zwei Nutzern, alles im selben PR.
+- Jede geschützte Seite und jede Server Action ruft `requireUser()` auf. Proxy und Layout genügen nicht.
 - Nutzer serverseitig mit `getClaims()` prüfen, nie `getSession()` vertrauen.
+- Kein Supabase-Client im Browser: Session-Cookies sind `HttpOnly` (ADR-0015).
 - Der Supabase Secret Key gehört nur in Seeds und Tests, nie in die App und nie in `.env.local`.
   `scripts/local-supabase.ts` fragt ihn zur Laufzeit bei der CLI ab.
 - Markdown nie mit Raw-HTML rendern (kein `rehype-raw`, kein `dangerouslySetInnerHTML`).
@@ -89,6 +91,6 @@ Vor jedem Push müssen `npm run check`, `npm run test:integration` und `npm run 
 4. Im Projekt die GitHub-noreply-Adresse setzen, **bevor** committet wird, sonst wird eine private
    Adresse öffentlich: `git config user.email "<ID>+<name>@users.noreply.github.com"`
    (steht unter github.com/settings/emails).
-5. `npm ci`, `npx playwright install chromium`, dann `npm run check` und `npm run test:e2e`.
-   Mit laufendem Docker: `npm run db:start`, `npm run db:seed`, `npm run test:integration`.
+5. `npm ci`, `npx playwright install chromium`, dann `npm run check`.
+   Mit laufendem Docker: `npm run db:start`, `npm run db:seed`, `npm run test:integration`, `npm run test:e2e`.
 6. `.env.local` wird nicht übertragen. Sie wird aus `.env.example` neu angelegt.

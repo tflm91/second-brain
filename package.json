@@ -26,6 +26,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
+    "@supabase/ssr": "0.12.7",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "lucide-react": "1.94.0",
@@ -33,6 +34,7 @@
     "radix-ui": "1.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "0.0.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

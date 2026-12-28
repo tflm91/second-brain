@@ -1,6 +1,6 @@
 # Architektur – Second Brain
 
-Stand: 2026-12-25 · Status: abgestimmt (Arbeitspaket 0), ergänzt in den Arbeitspaketen 1 und 2
+Stand: 2026-12-27 · Status: abgestimmt (Arbeitspaket 0), ergänzt in den Arbeitspaketen 1 bis 3
 
 Dieses Dokument beschreibt den Zielzustand. Die Begründungen stehen in den
 [ADRs](adr/README.md), die Anforderungen in [requirements.md](requirements.md).
@@ -23,7 +23,7 @@ Next.js App Router (gehostet auf Vercel)
   │    └─ service.ts ............ Domänenlogik und Datenzugriff (supabase-js)
   ├─ src/components/ui/ ......... shadcn/ui-Komponenten
   └─ src/lib/
-       ├─ supabase/ ............. Client-Fabriken (server, browser, proxy)
+       ├─ supabase/ ............. Client-Fabriken (server, proxy)
        ├─ env.ts ................ per Zod validierte Umgebungsvariablen
        └─ database.types.ts ..... aus dem Schema generiert
   ▼
@@ -49,16 +49,15 @@ docs/ ........................... Anforderungen, Architektur, ADRs, Roadmap
 
 ## 2. Routen
 
-| Route         | Zweck                                                              |
-| ------------- | ------------------------------------------------------------------ |
-| `/login`      | Anmeldung mit E-Mail und Passwort                                  |
-| `/notes`      | Notizliste; Filter per Query-Parameter (`?tag=`, `?view=archived`) |
-| `/notes/new`  | Neue Notiz anlegen und zum Editor weiterleiten                     |
-| `/notes/[id]` | Notiz anzeigen und bearbeiten                                      |
-| `/search?q=`  | Suchergebnisse mit Snippets                                        |
-| `/trash`      | Papierkorb                                                         |
-| `/settings`   | Export und Konto                                                   |
-| `/api/export` | Route Handler für den ZIP-Download (einzige HTTP-API)              |
+| Route         | Zweck                                                                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `/login`      | Anmeldung mit E-Mail und Passwort                                                                                                       |
+| `/notes`      | Notizliste; Filter per Query-Parameter (`?tag=`, `?view=archived`). „Neue Notiz“ legt per Server Action an und leitet zum Editor weiter |
+| `/notes/[id]` | Notiz anzeigen und bearbeiten                                                                                                           |
+| `/search?q=`  | Suchergebnisse mit Snippets                                                                                                             |
+| `/trash`      | Papierkorb                                                                                                                              |
+| `/settings`   | Export und Konto                                                                                                                        |
+| `/api/export` | Route Handler für den ZIP-Download (einzige HTTP-API)                                                                                   |
 
 ## 3. Komponenten und Verantwortlichkeiten
 
@@ -141,7 +140,7 @@ Bei `notes`: Lesen und Löschen; Anlegen mit `user_id`, `title`, `content`; Änd
 
 - **Lesen**: Server Components → `queries.ts` → Supabase-Server-Client mit Nutzer-Cookie.
 - **Schreiben**: Formulare und Editor → Server Action →
-  `Zod.parse` → `supabase.auth.getUser()` → `service` → `revalidatePath`.
+  `Zod.parse` → `requireUser()` → `service` → `revalidatePath`.
   Rückgabe ist ein typisiertes `Result`; es werden keine Exceptions oder internen Fehlertexte an den Client gegeben.
 - **Suche**: `rpc('search_notes', { q, limit })`. Die Funktion liefert Notiz, Rang und
   `ts_headline`-Snippet. Titeltreffer per Trigram ergänzen die Volltextsuche.
@@ -153,18 +152,19 @@ Bei `notes`: Lesen und Löschen; Anlegen mit `user_id`, `title`, `content`; Änd
 
 ## 6. Sicherheit
 
-| Maßnahme                                 | Umsetzung                                                                                    |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Zugriffstrennung                         | RLS in Postgres; Integrationstests mit zwei Nutzern                                          |
-| Authentifizierung                        | `@supabase/ssr`; serverseitig immer `getUser()`, nie `getSession()` als Vertrauensbasis      |
-| Kein privilegierter Schlüssel in der App | Nur der Anon-Key wird verwendet; der Service-Role-Key ist ausschließlich für Seeds und Tests |
-| XSS                                      | `react-markdown` ohne `rehype-raw`, `rehype-sanitize`, Content Security Policy               |
-| Eingaben                                 | Zod in jeder Server Action                                                                   |
-| CSRF                                     | Origin-Prüfung der Server Actions (Next.js)                                                  |
-| Registrierung                            | In Supabase deaktiviert (`enable_signup = false`)                                            |
-| Passwörter                               | Mindestlänge 12; Leaked-Password-Schutz, sofern im Supabase-Tarif verfügbar                  |
-| Security-Header                          | CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`                   |
-| Geheimnisse                              | `.env.local` (git-ignoriert), Vercel-Umgebungsvariablen; `env.ts` validiert beim Start       |
+| Maßnahme                                 | Umsetzung                                                                                                                                                                                  |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Zugriffstrennung                         | RLS in Postgres; Integrationstests mit zwei Nutzern                                                                                                                                        |
+| Authentifizierung                        | `@supabase/ssr`; serverseitig immer `getClaims()`, nie `getSession()` als Vertrauensbasis. Jede Seite und Action ruft `requireUser()` auf ([ADR-0015](adr/0015-session-und-schluessel.md)) |
+| Session                                  | Cookies `HttpOnly`, `Secure`, `SameSite=Lax`; kein Supabase-Client im Browser                                                                                                              |
+| Kein privilegierter Schlüssel in der App | Nur der Publishable Key wird verwendet; der Secret Key ist ausschließlich für Seeds und Tests                                                                                              |
+| XSS                                      | `react-markdown` ohne `rehype-raw`, `rehype-sanitize`, Content Security Policy                                                                                                             |
+| Eingaben                                 | Zod in jeder Server Action                                                                                                                                                                 |
+| CSRF                                     | Origin-Prüfung der Server Actions (Next.js)                                                                                                                                                |
+| Registrierung                            | In Supabase deaktiviert (`enable_signup = false`)                                                                                                                                          |
+| Passwörter                               | Mindestlänge 12; Leaked-Password-Schutz, sofern im Supabase-Tarif verfügbar                                                                                                                |
+| Security-Header                          | CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'`                                                                                                                 |
+| Geheimnisse                              | `.env.local` (git-ignoriert), Vercel-Umgebungsvariablen; `env.ts` validiert beim Start                                                                                                     |
 
 ## 7. Umgebungen
 

@@ -79,6 +79,8 @@ jobs:
       - run: npm ci
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Start local Supabase
+        run: npm run db:start -- --exclude studio,postgres-meta
       - name: E2E tests (production build)
         run: npm run test:e2e
       - name: Upload Playwright report
