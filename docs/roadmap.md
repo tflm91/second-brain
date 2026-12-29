@@ -1,6 +1,6 @@
 # Roadmap – Arbeitspakete
 
-Stand: 2026-12-27
+Stand: 2026-12-29
 
 Jedes Arbeitspaket wird auf einem eigenen Branch `wp/NN-…` umgesetzt und per Pull Request
 gemergt (siehe [ADR-0012](adr/0012-git-workflow.md)). Ein Paket ist **fertig**, wenn alle
@@ -16,7 +16,7 @@ Status: ⬜ offen · 🟨 in Arbeit · ✅ erledigt
 | 1   | Projekt-Setup und CI                        | `wp/01-projekt-setup`     | ✅     |
 | 2   | Lokales Supabase, Notes-Schema, RLS         | `wp/02-supabase-schema`   | ✅     |
 | 3   | Authentifizierung                           | `wp/03-auth`              | ✅     |
-| 4   | Notes-Datenschicht                          | `wp/04-notes-service`     | ⬜     |
+| 4   | Notes-Datenschicht                          | `wp/04-notes-service`     | ✅     |
 | 5   | Notes-UI                                    | `wp/05-notes-ui`          | ⬜     |
 | 6   | Sicheres Markdown-Rendering                 | `wp/06-markdown`          | ⬜     |
 | 7   | Tags                                        | `wp/07-tags`              | ⬜     |
@@ -75,6 +75,7 @@ Paket 10 setzt die Spalten aus Paket 2 und die Services aus Paket 4 voraus.
 - **Inhalt**: `features/notes/schema.ts` (Zod), `service.ts` (create, get, list, update mit `version`,
   pin, archive, softDelete, restore, hardDelete), `queries.ts`, `actions.ts` mit `Result`-Typ und Auth-Prüfung.
 - **Abnahme**: Unit-Tests für die Schemas; Integrationstests für alle Service-Funktionen inkl. Versionskonflikt.
+- **Ergebnis**: umgesetzt wie beschrieben. Endgültiges Löschen geht schon im Service nur aus dem Papierkorb.
 - **Anforderungen**: F-NOTE-1 bis F-NOTE-3, F-NOTE-5, F-NOTE-10 (Datenebene)
 
 ### WP 5: Notes-UI

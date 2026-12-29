@@ -78,6 +78,8 @@ Vor jedem Push müssen `npm run check`, `npm run test:integration` und `npm run 
   `typescript-eslint` 7 nicht unterstützt. Peer-Warnungen zu ESLint 10 sind bekannt (ADR-0013).
 - **„Cannot find native binding“ bei Vitest:** npm-Fehler mit optionalen Paketen. `node_modules` und
   `package-lock.json` löschen, `npm install` ausführen, geänderte Lockdatei committen.
+- **`revalidatePath` mit Typ braucht die Route-Gruppe:** `revalidatePath("/(app)", "layout")`. Ohne `(app)`
+  bleibt der Aufruf wirkungslos, ohne Fehler.
 - **`cacheComponents` nicht einschalten:** verträgt sich nicht mit der Nonce-CSP aus WP6.
 - **`supabase migration new` hängt ohne Terminal**, weil es SQL von stdin liest: `< /dev/null` anhängen.
 - Port 3100 muss für E2E frei sein. Lokal verwendet Playwright sonst den dort laufenden, womöglich
