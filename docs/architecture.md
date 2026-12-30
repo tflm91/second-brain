@@ -1,6 +1,6 @@
 # Architektur – Second Brain
 
-Stand: 2026-12-27 · Status: abgestimmt (Arbeitspaket 0), ergänzt in den Arbeitspaketen 1 bis 3
+Stand: 2026-12-29 · Status: abgestimmt (Arbeitspaket 0), ergänzt in den Arbeitspaketen 1 bis 4
 
 Dieses Dokument beschreibt den Zielzustand. Die Begründungen stehen in den
 [ADRs](adr/README.md), die Anforderungen in [requirements.md](requirements.md).
@@ -142,6 +142,11 @@ Bei `notes`: Lesen und Löschen; Anlegen mit `user_id`, `title`, `content`; Änd
 - **Schreiben**: Formulare und Editor → Server Action →
   `Zod.parse` → `requireUser()` → `service` → `revalidatePath`.
   Rückgabe ist ein typisiertes `Result`; es werden keine Exceptions oder internen Fehlertexte an den Client gegeben.
+  Ins Server-Log kommt nur der Fehlercode, weil Datenbankmeldungen Teile einer Notiz enthalten können.
+- **Fehlercodes der Notizen**: `invalid_input`, `not_found` (auch bei Notizen anderer Nutzer), `conflict`, `unavailable`.
+- **Papierkorb**: Notizen im Papierkorb lassen sich nur wiederherstellen oder endgültig löschen, nicht bearbeiten.
+  Endgültig löschen geht nur aus dem Papierkorb.
+- **Liste**: 50 Notizen pro Seite, angepinnte zuerst, dann nach letzter Änderung; der Papierkorb nach Löschdatum.
 - **Suche**: `rpc('search_notes', { q, limit })`. Die Funktion liefert Notiz, Rang und
   `ts_headline`-Snippet. Titeltreffer per Trigram ergänzen die Volltextsuche.
 - **Autosave**: Der Client speichert entprellt (~1 s) mit der zuletzt bekannten `version`.

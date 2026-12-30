@@ -1,6 +1,6 @@
 # Implementierungsplan: Second Brain (MVP)
 
-Stand: 2026-12-27 · Status: freigegeben
+Stand: 2026-12-29 · Status: freigegeben
 
 Die [Roadmap](roadmap.md) sagt, **was** jedes Arbeitspaket liefert und wie weit es ist. Dieser Plan
 legt fest, **wie** es umgesetzt wird. Wo er von [architecture.md](architecture.md) oder älteren ADRs
@@ -59,7 +59,7 @@ Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). 
 - `src/app/login/`, Logout-Action, geschütztes Layout `src/app/(app)/`. Einheitliche Fehlermeldung, die nicht verrät, ob ein Konto existiert.
 - **Abnahme:** E2E für Weiterleitung, Login, falsches Passwort, Logout; Registrierung scheitert; Cookies sind `HttpOnly`.
 
-### WP4: Notes-Datenschicht
+### WP4: Notes-Datenschicht (umgesetzt)
 
 - `src/features/notes/{schema,service,queries,actions}.ts` mit allen Funktionen der Roadmap.
 - Update mit `where id = ? and version = ?`; bei 0 Zeilen unterscheidet der Service „Konflikt“ und „nicht gefunden“.
