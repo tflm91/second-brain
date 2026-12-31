@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import type { z } from "zod";
 
 import { requireUser, type User } from "@/lib/auth";
@@ -90,6 +91,19 @@ export async function softDeleteNoteAction(
   return run(noteIdSchema, input, (supabase, { id }) =>
     softDeleteNote(supabase, id),
   );
+}
+
+/**
+ * Moves the note on the current page to the trash and leaves the page. The
+ * redirect is part of the action, because the refreshed page would otherwise
+ * briefly report the note as missing.
+ */
+export async function deleteOpenNoteAction(
+  input: z.input<typeof noteIdSchema>,
+) {
+  const result = await softDeleteNoteAction(input);
+  if (result.ok) redirect("/notes", "replace");
+  return result;
 }
 
 export async function restoreNoteAction(input: z.input<typeof noteIdSchema>) {

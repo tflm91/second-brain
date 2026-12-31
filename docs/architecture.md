@@ -1,6 +1,6 @@
 # Architektur – Second Brain
 
-Stand: 2026-12-29 · Status: abgestimmt (Arbeitspaket 0), ergänzt in den Arbeitspaketen 1 bis 4
+Stand: 2026-12-31 · Status: abgestimmt (Arbeitspaket 0), ergänzt in den Arbeitspaketen 1 bis 5
 
 Dieses Dokument beschreibt den Zielzustand. Die Begründungen stehen in den
 [ADRs](adr/README.md), die Anforderungen in [requirements.md](requirements.md).
@@ -142,6 +142,8 @@ Bei `notes`: Lesen und Löschen; Anlegen mit `user_id`, `title`, `content`; Änd
 - **Schreiben**: Formulare und Editor → Server Action →
   `Zod.parse` → `requireUser()` → `service` → `revalidatePath`.
   Rückgabe ist ein typisiertes `Result`; es werden keine Exceptions oder internen Fehlertexte an den Client gegeben.
+  Im Browser laufen die Aufrufe über `attemptAction()` (`src/lib/attempt-action.ts`), das auch Verbindungsfehler in ein
+  `Result` übersetzt. So bleibt der Text im Editor erhalten.
   Ins Server-Log kommt nur der Fehlercode, weil Datenbankmeldungen Teile einer Notiz enthalten können.
 - **Fehlercodes der Notizen**: `invalid_input`, `not_found` (auch bei Notizen anderer Nutzer), `conflict`, `unavailable`.
 - **Papierkorb**: Notizen im Papierkorb lassen sich nur wiederherstellen oder endgültig löschen, nicht bearbeiten.

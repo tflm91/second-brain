@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import type { z } from "zod";
 
 import { requireUser } from "@/lib/auth";
@@ -12,14 +13,15 @@ import { getNote, listNotes } from "./service";
 // Reads for Server Components. The input comes from the URL, so it is
 // validated here as well.
 
-export async function getNoteById(id: string) {
+/** Cached per request: a page needs the note for its title and its content. */
+export const getNoteById = cache(async (id: string) => {
   await requireUser();
   const parsed = noteIdSchema.safeParse({ id });
   if (!parsed.success) {
     return fail("not_found", "Die Notiz wurde nicht gefunden.");
   }
   return getNote(await createClient(), parsed.data.id);
-}
+});
 
 export async function getNotePage(input: z.input<typeof listNotesSchema> = {}) {
   await requireUser();
