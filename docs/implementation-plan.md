@@ -1,6 +1,6 @@
 # Implementierungsplan: Second Brain (MVP)
 
-Stand: 2026-12-29 · Status: freigegeben
+Stand: 2026-12-31 · Status: freigegeben
 
 Die [Roadmap](roadmap.md) sagt, **was** jedes Arbeitspaket liefert und wie weit es ist. Dieser Plan
 legt fest, **wie** es umgesetzt wird. Wo er von [architecture.md](architecture.md) oder älteren ADRs
@@ -66,9 +66,11 @@ Die Punkte 1 und 2 stehen in [ADR-0013](adr/0013-versionen-und-reihenfolge.md). 
 - Liste in Seiten zu 50 Einträgen, angepinnte zuerst, ohne `content`.
 - **Abnahme:** Unit- und Integrationstests für alle Funktionen, inkl. Konflikt und Größenlimit (256 KB in Byte, auch bei Umlauten).
 
-### WP5: Notes-UI
+### WP5: Notes-UI (umgesetzt)
 
 - `AppShell`, `NoteList`, `NoteEditor` (Textarea, Speichern-Button), Löschdialog, Leer-, Lade- und Fehlerzustände; mobil mit einklappbarer Sidebar.
+- Client-Komponenten rufen Server Actions über `attemptAction()` auf. Sonst ersetzt ein Verbindungsfehler die Seite durch die Fehlerseite, und ungespeicherter Text geht verloren.
+- Löschen leitet in der Action selbst weiter (`deleteOpenNoteAction`), damit die Seite der gelöschten Notiz nicht kurz „Nicht gefunden“ zeigt.
 - **Abnahme:** E2E Anlegen → Liste → Bearbeiten → Löschen, einmal in Desktop- und einmal in Mobilgröße.
 
 ### WP6: Sicheres Markdown

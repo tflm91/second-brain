@@ -1,14 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const email = process.env.E2E_EMAIL ?? "";
-const password = process.env.E2E_PASSWORD ?? "";
-
-async function logIn(page: Page, credentials = { email, password }) {
-  await page.goto("/login");
-  await page.getByLabel("E-Mail-Adresse").fill(credentials.email);
-  await page.getByLabel("Passwort").fill(credentials.password);
-  await page.getByRole("button", { name: "Anmelden" }).click();
-}
+import { email, logIn, openSidebar } from "./session";
 
 const notesHeading = (page: Page) =>
   page.getByRole("heading", { level: 1, name: "Notizen" });
@@ -24,11 +16,10 @@ test.describe("Authentication", () => {
     });
   }
 
-  test("logs in, stays logged in and logs out", async ({ page }) => {
+  test("logs in, stays logged in and logs out", async ({ page, isMobile }) => {
     await logIn(page);
     await expect(page).toHaveURL("/notes");
     await expect(notesHeading(page)).toBeVisible();
-    await expect(page.getByText(email)).toBeVisible();
 
     await page.reload();
     await expect(notesHeading(page)).toBeVisible();
@@ -36,7 +27,9 @@ test.describe("Authentication", () => {
     await page.goto("/login");
     await expect(page).toHaveURL("/notes");
 
-    await page.getByRole("button", { name: "Abmelden" }).click();
+    const sidebar = await openSidebar(page, isMobile);
+    await expect(sidebar.getByText(email)).toBeVisible();
+    await sidebar.getByRole("button", { name: "Abmelden" }).click();
     await expect(page).toHaveURL("/login");
     await page.goto("/notes");
     await expect(page).toHaveURL("/login");

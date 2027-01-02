@@ -3,9 +3,8 @@
 Persönliche Knowledge-Management-Anwendung zum Speichern, Organisieren und Durchsuchen
 von Wissen, Ideen und technischen Notizen.
 
-> Status: Projektgrundlage, Datenbankschema, Anmeldung und Datenschicht stehen (Arbeitspakete 1 bis 4).
-> Die Oberfläche für Notizen folgt,
-> siehe [Roadmap](docs/roadmap.md).
+> Status: Notizen lassen sich lokal anlegen, bearbeiten und löschen (Arbeitspakete 1 bis 5).
+> Als Nächstes folgt das Markdown-Rendering, siehe [Roadmap](docs/roadmap.md).
 
 ## Tech-Stack
 

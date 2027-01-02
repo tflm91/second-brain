@@ -1,6 +1,6 @@
 # Roadmap – Arbeitspakete
 
-Stand: 2026-12-29
+Stand: 2026-12-31
 
 Jedes Arbeitspaket wird auf einem eigenen Branch `wp/NN-…` umgesetzt und per Pull Request
 gemergt (siehe [ADR-0012](adr/0012-git-workflow.md)). Ein Paket ist **fertig**, wenn alle
@@ -17,7 +17,7 @@ Status: ⬜ offen · 🟨 in Arbeit · ✅ erledigt
 | 2   | Lokales Supabase, Notes-Schema, RLS         | `wp/02-supabase-schema`   | ✅     |
 | 3   | Authentifizierung                           | `wp/03-auth`              | ✅     |
 | 4   | Notes-Datenschicht                          | `wp/04-notes-service`     | ✅     |
-| 5   | Notes-UI                                    | `wp/05-notes-ui`          | ⬜     |
+| 5   | Notes-UI                                    | `wp/05-notes-ui`          | ✅     |
 | 6   | Sicheres Markdown-Rendering                 | `wp/06-markdown`          | ⬜     |
 | 7   | Tags                                        | `wp/07-tags`              | ⬜     |
 | 8   | Volltextsuche                               | `wp/08-suche`             | ⬜     |
@@ -83,6 +83,9 @@ Paket 10 setzt die Spalten aus Paket 2 und die Services aus Paket 4 voraus.
 - **Inhalt**: `AppShell`, `NoteList`, Detailseite, Editor (Textarea, Speichern-Button), Neu-Seite,
   Löschen mit Bestätigung, Leerzustände.
 - **Abnahme**: E2E: Notiz anlegen, in der Liste sehen, bearbeiten, löschen.
+- **Ergebnis**: umgesetzt wie beschrieben, ohne Neu-Seite (siehe Implementierungsplan, Punkt 6). Die Liste blättert in
+  Seiten zu 50 Notizen. Bei Konflikt, Verbindungsfehler oder abgelaufener Sitzung bleibt der Text im Editor stehen.
+  Eine Warnung beim Verlassen mit ungespeicherten Änderungen kommt erst mit WP 9, die Papierkorb-Ansicht mit WP 10.
 - **Anforderungen**: F-NOTE-1 bis F-NOTE-5, F-UX-3
 
 ### WP 6: Sicheres Markdown-Rendering

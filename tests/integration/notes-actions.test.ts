@@ -63,6 +63,7 @@ const calls: [string, () => Promise<unknown>][] = [
     () => actions.archiveNoteAction({ id, archived: true }),
   ],
   ["softDeleteNoteAction", () => actions.softDeleteNoteAction({ id })],
+  ["deleteOpenNoteAction", () => actions.deleteOpenNoteAction({ id })],
   ["restoreNoteAction", () => actions.restoreNoteAction({ id })],
   ["hardDeleteNoteAction", () => actions.hardDeleteNoteAction({ id })],
 ];
@@ -126,6 +127,24 @@ describe("signed in", () => {
     // Once per successful change, not for the conflict.
     expect(revalidatePath).toHaveBeenCalledTimes(8);
     expect(revalidatePath).toHaveBeenCalledWith("/(app)", "layout");
+  });
+
+  it("leaves the page only if the open note was deleted", async () => {
+    const created = await actions.createNoteAction();
+    if (!created.ok) throw new Error(created.error.code);
+    const input = { id: created.data.id };
+
+    await expect(actions.deleteOpenNoteAction(input)).rejects.toThrow(
+      "redirect:/notes",
+    );
+    expect(await getNoteById(input.id)).toMatchObject({
+      ok: true,
+      data: { deleted_at: expect.any(String) },
+    });
+    expect(await actions.deleteOpenNoteAction(input)).toMatchObject({
+      ok: false,
+      error: { code: "not_found" },
+    });
   });
 
   it("rejects invalid input before touching the database", async () => {
